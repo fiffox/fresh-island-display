@@ -158,3 +158,19 @@ body.weather-night .ambient-glow{opacity:.09}
 .christmas-trees{z-index:9}.christmas-trees img{position:absolute;bottom:4px;height:auto;transform:translateX(-50%)}
 .christmas-flakes{z-index:0;opacity:.5}.christmas-flakes span{position:absolute;left:0;top:0;color:white;line-height:1}
 .christmas-flight[hidden],.christmas-snow[hidden],.christmas-trees[hidden],.christmas-flakes[hidden]{display:none!important}
+
+/* December V6 extras; no layout changes outside December. */
+#festive-extra[hidden],#festive-count[hidden],#festive-greeting[hidden],#festive-hat[hidden]{display:none!important}
+#festive-extra{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+#festive-lights{position:absolute;top:0;left:0;width:100%;height:20px;border-top:2px solid #28432b;display:flex;justify-content:space-around}
+#festive-lights i{width:9px;height:13px;border-radius:45% 45% 55% 55%;margin-top:3px;display:block}
+#festive-village{position:absolute;bottom:5px;left:0;width:100%;height:65px}
+#festive-village svg{position:absolute;bottom:0;width:5.5vw;max-width:68px;height:auto;overflow:visible}
+#festive-village .tree-glow{position:absolute;bottom:18px;width:4px;height:4px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 7px 3px #ffc54d}
+#festive-frost{position:absolute;inset:0;background:radial-gradient(ellipse at 0 0,rgba(220,245,255,.24),transparent 9%),radial-gradient(ellipse at 100% 0,rgba(220,245,255,.24),transparent 9%),radial-gradient(ellipse at 0 100%,rgba(220,245,255,.2),transparent 9%),radial-gradient(ellipse at 100% 100%,rgba(220,245,255,.2),transparent 9%)}
+#festive-walker{position:absolute;bottom:10px;font-size:34px;white-space:nowrap;z-index:2}
+#festive-star{position:absolute;color:#ffe7a0;font-size:22px;text-shadow:0 0 12px #ffcf61;display:none}
+#festive-star:before{content:"";position:absolute;right:14px;top:12px;width:70px;height:2px;background:linear-gradient(90deg,transparent,#ffe7a0)}
+.logo-wrap{position:relative}#festive-hat{position:absolute;left:0;top:-25px;width:85px;transform:rotate(-14deg)}
+#festive-count{margin-top:16px;color:#ffe0a0;font-size:23px;font-weight:500}
+#festive-greeting{margin-top:9px;color:#e8c77e;font-size:17px}

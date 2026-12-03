@@ -126,3 +126,22 @@ window.setInterval(runGlassSwish,10000);
   }
   sync();tick();setInterval(sync,1000);setInterval(tick,50);window.addEventListener('resize',resizeTrees);document.addEventListener('visibilitychange',sync);
 })();
+
+(function(){
+ var root=document.getElementById('festive-extra'), lights=document.getElementById('festive-lights'), village=document.getElementById('festive-village'), walker=document.getElementById('festive-walker'), star=document.getElementById('festive-star'), count=document.getElementById('festive-count'), greeting=document.getElementById('festive-greeting'), hat=document.getElementById('festive-hat');
+ var bulbs=[], glows=[], windows=[], colors=['#ff4141','#43e579','#58aaff','#ffd45b'], start=0, active=false;
+ for(var i=0;i<40;i++){var b=document.createElement('i');b.style.backgroundColor=colors[i%4];b.style.boxShadow='0 0 9px 2px '+colors[i%4];lights.appendChild(b);bulbs.push(b);}
+ var house='<path d="M10 34L50 4 90 34" fill="#8e3c32" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M18 34H82V82H18Z" fill="#805041"/><path d="M44 54H58V82H44Z" fill="#432d25"/><g class="lit" fill="#ffd77b"><rect x="25" y="43" width="13" height="15"/><rect x="64" y="43" width="13" height="15"/></g><path d="M10 82H90" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+ var snowman='<g fill="#f5faff"><circle cx="50" cy="62" r="23"/><circle cx="50" cy="34" r="16"/></g><path d="M35 20H65V25H35Z M41 6H59V20H41Z" fill="#20232a"/><path d="M49 34L66 37 49 40Z" fill="#f79524"/><path d="M36 47H64L60 54H36Z" fill="#d7212c"/><g fill="#222"><circle cx="44" cy="31" r="2"/><circle cx="56" cy="31" r="2"/><circle cx="50" cy="61" r="2"/><circle cx="50" cy="70" r="2"/></g>';
+ var gifts='<rect x="12" y="49" width="34" height="32" rx="2" fill="#c82232"/><path d="M29 49V81M12 59H46" stroke="#ffd56a" stroke-width="5"/><rect x="48" y="58" width="34" height="23" rx="2" fill="#27844d"/><path d="M65 58V81M48 65H82" stroke="#ffd56a" stroke-width="4"/>';
+ function scene(x,art){var d=document.createElement('div');d.innerHTML='<svg viewBox="0 0 100 88" style="left:'+x+'%">'+art+'</svg>';village.appendChild(d.firstChild);}
+ scene(17,house);scene(29,gifts);scene(39,snowman);scene(60,house);scene(72,gifts);scene(83,house);
+ windows=village.querySelectorAll('.lit');
+ var xs=[3,13,24,35,46,57,68,79,89,97];for(var j=0;j<xs.length;j++){for(var k=0;k<3;k++){var g=document.createElement('i');g.className='tree-glow';g.style.left='calc('+xs[j]+'% + '+((k-1)*7)+'px)';g.style.bottom=(14+k*7)+'px';village.appendChild(g);glows.push(g);}}
+ function uk(){var d=new Date();try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'numeric'}).format(d).split('/');return [+f[0],+f[1]];}catch(e){return [d.getDate(),d.getMonth()+1];}}
+ function sync(){var d=uk(),on=d[1]===12;if(on&&!active)start=Date.now();active=on;root.hidden=count.hidden=greeting.hidden=hat.hidden=!on;if(on){count.textContent=d[0]<25?(25-d[0])+' '+(d[0]===24?'day':'days')+' until Christmas':d[0]===25?'Merry Christmas!':'Happy festive season!';greeting.hidden=d[0]===25;}}
+ function tick(){if(!active)return;var t=(Date.now()-start)/1000;for(var i=0;i<bulbs.length;i++)bulbs[i].style.opacity=.65+.35*Math.sin(t*1.4+i*.8);for(var j=0;j<glows.length;j++)glows[j].style.opacity=.45+.55*Math.abs(Math.sin(t*1.8+j*1.7));var night=document.body.className.indexOf('night')!==-1||new Date().getHours()>=17||new Date().getHours()<8;for(var k=0;k<windows.length;k++)windows[k].style.opacity=night?1:.65;
+ var phase=t%70;walker.style.display=phase<20?'block':'none';if(phase<20){walker.textContent=Math.floor(t/70)%2?'🐧':'🦌';walker.style.left=(innerWidth-(innerWidth+60)*phase/20)+'px';walker.style.transform='translateY('+(-2*Math.abs(Math.sin(t*8)))+'px)';}
+ var q=t%45;star.style.display=night&&q<2?'block':'none';if(night&&q<2){star.style.left=(innerWidth*(.4+.28*q))+'px';star.style.top=(innerHeight*(.035+.045*q))+'px';star.style.opacity=1-q/2;}}
+ sync();tick();setInterval(sync,1000);setInterval(tick,100);document.addEventListener('visibilitychange',sync);
+})();
