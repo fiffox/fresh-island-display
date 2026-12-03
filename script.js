@@ -129,13 +129,14 @@ function flySanta(){
 function syncChristmas(){
   const active=christmasSeason();
   document.querySelector(".christmas-snow").hidden=!active;
+  document.querySelector(".christmas-tree").hidden=!active;
   if(!active){
     clearTimeout(santaEnd);
     const flight=document.querySelector(".christmas-flight");
     flight.hidden=true;flight.classList.remove("is-flying");
-  }else if(!seasonalActive){setTimeout(flySanta,8000);}
+  }else if(!seasonalActive){flySanta();}
   seasonalActive=active;
 }
 syncChristmas();setInterval(syncChristmas,1000);
 document.addEventListener("visibilitychange",syncChristmas);
-setInterval(flySanta,120000);
+setInterval(flySanta,15000);
