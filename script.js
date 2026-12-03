@@ -129,7 +129,8 @@ function flySanta(){
 function syncChristmas(){
   const active=christmasSeason();
   document.querySelector(".christmas-snow").hidden=!active;
-  document.querySelector(".christmas-tree").hidden=!active;
+  document.querySelector(".christmas-trees").hidden=!active;
+  document.querySelector(".christmas-flakes").hidden=!active;
   if(!active){
     clearTimeout(santaEnd);
     const flight=document.querySelector(".christmas-flight");

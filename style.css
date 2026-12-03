@@ -170,5 +170,10 @@ body.weather-night .ambient-glow{opacity:.09}
 .christmas-snow{position:fixed;bottom:0;left:0;width:100%;height:clamp(12px,3.2vh,28px);z-index:9;pointer-events:none;background:url("christmas-snow.svg") center bottom/100% 100% no-repeat;filter:drop-shadow(0 -2px 6px rgba(220,240,255,.18))}
 .christmas-snow[hidden]{display:none}
 
-.christmas-tree{position:fixed;bottom:5px;left:1px;width:clamp(48px,6vw,80px);height:auto;z-index:9;pointer-events:none}
-.christmas-tree[hidden]{display:none}
+.christmas-trees{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.christmas-trees img{position:absolute;bottom:4px;left:var(--tree-x);width:calc(clamp(32px,5vw,64px) * var(--tree-size));height:auto;transform:translateX(-50%)}
+.christmas-flakes{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.5}
+.christmas-flakes span{position:absolute;top:-30px;left:var(--x);font-size:var(--size);color:#fff;line-height:1;animation:christmasFall var(--duration) linear var(--delay) infinite}
+@keyframes christmasFall{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(var(--drift),calc(100vh + 60px),0) rotate(180deg)}}
+.christmas-trees[hidden],.christmas-flakes[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.christmas-flakes span{animation:none;top:var(--x)}}
