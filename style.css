@@ -151,29 +151,10 @@ body.weather-night .ambient-glow{opacity:.09}
 @media(max-width:1279px),(max-height:799px){.dashboard{transform:scale(var(--scale,1))}}
 
 
-/* Seasonal flypast: independent of the weather and dashboard layout. */
-.christmas-flight{position:fixed;z-index:10;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
-.christmas-flight[hidden]{display:none}
-.christmas-flight img{position:absolute;width:clamp(220px,28vw,360px);height:auto;left:0;top:0;opacity:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
-.christmas-flight.is-flying img{animation:santaFlypast 12s linear both}
-@keyframes santaFlypast{
-  0%{transform:translate(-110%,32vh) rotate(-5deg);opacity:0}
-  8%{opacity:.88}
-  30%{transform:translate(22vw,23vh) rotate(-7deg)}
-  55%{transform:translate(53vw,16vh) rotate(1deg)}
-  80%{transform:translate(83vw,21vh) rotate(4deg);opacity:.88}
-  100%{transform:translate(105vw,12vh) rotate(-6deg);opacity:0}
-}
-@media(prefers-reduced-motion:reduce){.christmas-flight{display:none!important}}
-
-/* Low snowbank, decorative only, outside the dashboard layout. */
-.christmas-snow{position:fixed;bottom:0;left:0;width:100%;height:clamp(12px,3.2vh,28px);z-index:9;pointer-events:none;background:url("christmas-snow.svg") center bottom/100% 100% no-repeat;filter:drop-shadow(0 -2px 6px rgba(220,240,255,.18))}
-.christmas-snow[hidden]{display:none}
-
-.christmas-trees{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
-.christmas-trees img{position:absolute;bottom:4px;left:var(--tree-x);width:calc(clamp(32px,5vw,64px) * var(--tree-size));height:auto;transform:translateX(-50%)}
-.christmas-flakes{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.5}
-.christmas-flakes span{position:absolute;top:-30px;left:var(--x);font-size:var(--size);color:#fff;line-height:1;animation:christmasFall var(--duration) linear var(--delay) infinite}
-@keyframes christmasFall{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(var(--drift),calc(100vh + 60px),0) rotate(180deg)}}
-.christmas-trees[hidden],.christmas-flakes[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){.christmas-flakes span{animation:none;top:var(--x)}}
+/* Seasonal overlays: explicit edges and JS positioning for older WebViews. */
+.christmas-flight,.christmas-trees,.christmas-flakes{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
+.christmas-flight{z-index:10}.christmas-flight img{position:absolute;left:0;top:0;width:28vw;max-width:360px;min-width:220px;height:auto;opacity:1}
+.christmas-snow{position:fixed;bottom:0;left:0;width:100%;height:3.2vh;min-height:12px;max-height:28px;z-index:9;pointer-events:none;background:url("christmas-snow.svg") center bottom/100% 100% no-repeat}
+.christmas-trees{z-index:9}.christmas-trees img{position:absolute;bottom:4px;height:auto;transform:translateX(-50%)}
+.christmas-flakes{z-index:0;opacity:.5}.christmas-flakes span{position:absolute;left:0;top:0;color:white;line-height:1}
+.christmas-flight[hidden],.christmas-snow[hidden],.christmas-trees[hidden],.christmas-flakes[hidden]{display:none!important}

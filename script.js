@@ -110,34 +110,19 @@ window.setTimeout(runGlassSwish,1000);
 window.setInterval(runGlassSwish,10000);
 
 
-// Christmas decorations: December only, UK local date.
-function christmasSeason(){
-  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",month:"numeric"}).format(new Date())==="12";
-}
-let seasonalActive=false;
-let santaEnd;
-function flySanta(){
-  const flight=document.querySelector(".christmas-flight");
-  if(!flight||!christmasSeason()||document.hidden)return;
-  clearTimeout(santaEnd);
-  flight.hidden=false;
-  flight.classList.remove("is-flying");
-  void flight.offsetWidth;
-  flight.classList.add("is-flying");
-  santaEnd=setTimeout(()=>{flight.hidden=true;flight.classList.remove("is-flying")},12500);
-}
-function syncChristmas(){
-  const active=christmasSeason();
-  document.querySelector(".christmas-snow").hidden=!active;
-  document.querySelector(".christmas-trees").hidden=!active;
-  document.querySelector(".christmas-flakes").hidden=!active;
-  if(!active){
-    clearTimeout(santaEnd);
-    const flight=document.querySelector(".christmas-flight");
-    flight.hidden=true;flight.classList.remove("is-flying");
-  }else if(!seasonalActive){flySanta();}
-  seasonalActive=active;
-}
-syncChristmas();setInterval(syncChristmas,1000);
-document.addEventListener("visibilitychange",syncChristmas);
-setInterval(flySanta,15000);
+// December-only overlays, driven by a simple timer rather than CSS animations.
+(function(){
+  var flight=document.querySelector('.christmas-flight'), sleigh=flight.querySelector('img');
+  var snow=document.querySelector('.christmas-snow'), trees=document.querySelector('.christmas-trees'), layer=document.querySelector('.christmas-flakes');
+  var flakes=layer.querySelectorAll('span'), treeImages=trees.querySelectorAll('img'), specs=[], started=0, active=false;
+  function season(){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',month:'numeric'}).format(new Date())==='12';}catch(e){return new Date().getMonth()===11;}}
+  function prop(el,key){return el.style.getPropertyValue(key);}
+  for(var i=0;i<flakes.length;i++){var f=flakes[i]; specs.push({x:parseFloat(prop(f,'--x'))/100,size:parseFloat(prop(f,'--size')),duration:parseFloat(prop(f,'--duration'))*1000,delay:parseFloat(prop(f,'--delay'))*1000,drift:parseFloat(prop(f,'--drift'))});f.style.fontSize=specs[i].size+'px';}
+  function resizeTrees(){for(var i=0;i<treeImages.length;i++){var t=treeImages[i];t.style.left=prop(t,'--tree-x');t.style.width=Math.min(64,Math.max(32,innerWidth*.05))*parseFloat(prop(t,'--tree-size'))+'px';}}
+  function sync(){var on=season();if(on&&!active){started=Date.now();resizeTrees();}active=on;snow.hidden=trees.hidden=layer.hidden=!on;if(!on)flight.hidden=true;}
+  function tick(){if(!active)return;var elapsed=Date.now()-started,w=innerWidth,h=innerHeight;
+    for(var i=0;i<flakes.length;i++){var s=specs[i],p=((elapsed-s.delay)%s.duration)/s.duration;flakes[i].style.left=(s.x*w+s.drift*p)+'px';flakes[i].style.top=(-30+(h+60)*p)+'px';}
+    var phase=elapsed%15000;flight.hidden=phase>=12000;if(!flight.hidden){var p=phase/12000,sw=sleigh.offsetWidth||Math.min(360,Math.max(220,w*.28));sleigh.style.left=(-sw+(w+sw)*p)+'px';sleigh.style.top=(h*(.32-.20*p-.07*Math.sin(p*Math.PI*2)))+'px';sleigh.style.opacity=String(Math.min(.88,p*12,(1-p)*12));}
+  }
+  sync();tick();setInterval(sync,1000);setInterval(tick,50);window.addEventListener('resize',resizeTrees);document.addEventListener('visibilitychange',sync);
+})();
