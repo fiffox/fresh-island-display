@@ -108,3 +108,34 @@ function runGlassSwish(){
 // Immediate visual proof after loading, then every 30 seconds.
 window.setTimeout(runGlassSwish,1000);
 window.setInterval(runGlassSwish,10000);
+
+
+// Christmas decorations: December only, UK local date.
+function christmasSeason(){
+  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",month:"numeric"}).format(new Date())==="12";
+}
+let seasonalActive=false;
+let santaEnd;
+function flySanta(){
+  const flight=document.querySelector(".christmas-flight");
+  if(!flight||!christmasSeason()||document.hidden)return;
+  clearTimeout(santaEnd);
+  flight.hidden=false;
+  flight.classList.remove("is-flying");
+  void flight.offsetWidth;
+  flight.classList.add("is-flying");
+  santaEnd=setTimeout(()=>{flight.hidden=true;flight.classList.remove("is-flying")},12500);
+}
+function syncChristmas(){
+  const active=christmasSeason();
+  document.querySelector(".christmas-snow").hidden=!active;
+  if(!active){
+    clearTimeout(santaEnd);
+    const flight=document.querySelector(".christmas-flight");
+    flight.hidden=true;flight.classList.remove("is-flying");
+  }else if(!seasonalActive){setTimeout(flySanta,8000);}
+  seasonalActive=active;
+}
+syncChristmas();setInterval(syncChristmas,1000);
+document.addEventListener("visibilitychange",syncChristmas);
+setInterval(flySanta,120000);
